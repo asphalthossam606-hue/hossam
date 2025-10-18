@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burkani Mega Menu - Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        /* Header Styles */
+        .burkani-header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .burkani-header-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 80px;
+            position: relative;
+        }
+
+        .burkani-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: #1e293b;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: absolute;
+            right: 2rem;
+        }
+
+        .burkani-logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .burkani-logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+        }
+
+        /* Navigation Styles */
+        .burkani-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .burkani-nav-item {
+            position: relative;
+        }
+
+        .burkani-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            color: #1e293b;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .burkani-nav-link:hover {
+            background: rgba(249, 115, 22, 0.1);
+            color: #f97316;
+        }
+
+        .burkani-nav-item.active .burkani-nav-link {
+            background: rgba(249, 115, 22, 0.15);
+            color: #f97316;
+        }
+
+        .burkani-chevron {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .burkani-nav-item.active .burkani-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Mega Menu Styles */
+        .burkani-mega {
+            position: absolute;
+            top: calc(100% + 1rem);
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            min-width: 700px;
+            max-width: 900px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            z-index: 999;
+        }
+
+        /* Make products mega menu wider */
+        .burkani-nav-item:first-child .burkani-mega {
+            min-width: 1000px;
+            max-width: 1200px;
+        }
+
+        .burkani-nav-item.active .burkani-mega {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Fix overflow for last menu items - open from left instead of right */
+        .burkani-nav-item:nth-last-child(2) .burkani-mega,
+        .burkani-nav-item:nth-last-child(3) .burkani-mega {
+            right: auto;
+            left: 0;
+        }
+
+        .burkani-mega-inner {
+            padding: 2rem;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .burkani-mega-inner::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .burkani-mega-inner::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+        }
+
+        .burkani-mega-inner::-webkit-scrollbar-thumb {
+            background: rgba(249, 115, 22, 0.5);
+            border-radius: 4px;
+        }
+
+        .burkani-mega-inner::-webkit-scrollbar-thumb:hover {
+            background: rgba(249, 115, 22, 0.7);
+        }
+
+        .burkani-mega-cols-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .burkani-mega-cols-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .burkani-mega-cols-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .burkani-mega-section {
+            min-width: 0;
+        }
+
+        .burkani-mega-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #f97316;
+            display: inline-block;
+        }
+
+        /* Sub Links Styles */
+        .burkani-sub-links {
+            display: none;
+            grid-template-columns: 1fr;
+            gap: 0;
+            margin-top: 0.5rem;
+            margin-right: 1.5rem;
+            padding-right: 1rem;
+            border-right: 2px solid rgba(249, 115, 22, 0.15);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .has-submenu.open > .burkani-sub-links {
+            display: grid;
+            max-height: 1000px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sub-Sub Links Styles */
+        .burkani-subsub-links {
+            display: none;
+            grid-template-columns: 1fr;
+            gap: 0;
+            margin-top: 0.25rem;
+            margin-right: 2rem;
+            padding-right: 1rem;
+            border-right: 2px solid rgba(249, 115, 22, 0.2);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .has-subsubmenu.open > .burkani-subsub-links {
+            display: grid;
+            max-height: 800px;
+            animation: slideDown 0.3s ease;
+        }
+
+        .burkani-mega-link {
+            color: #475569;
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.6rem 0;
+            display: block;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+        }
+
+        .burkani-mega-link:hover {
+            color: #f97316;
+            padding-right: 0.5rem;
+            background: rgba(249, 115, 22, 0.05);
+        }
+
+        /* Submenu Items with Arrow */
+        .has-submenu > a,
+        .has-subsubmenu > a {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            cursor: pointer;
+            font-weight: 600;
+            color: #1e293b;
+            gap: 0.5rem;
+        }
+
+        .has-submenu > a::before,
+        .has-subsubmenu > a::before {
+            content: '◂';
+            color: #f97316;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+            display: inline-block;
+            flex-shrink: 0;
+            order: -1;
+        }
+
+        .has-submenu.open > a::before,
+        .has-subsubmenu.open > a::before {
+            transform: rotate(-90deg);
+        }
+
+        .burkani-sub-links .has-subsubmenu > a::before {
+            font-size: 0.75rem;
+        }
+
+        .burkani-subsub-links a {
+            font-size: 0.88rem;
+            color: #64748b;
+            padding: 0.5rem 0;
+        }
+
+        .burkani-subsub-links a::before {
+            content: '▸';
+            color: #f97316;
+            font-size: 0.7rem;
+            margin-left: 0;
+            margin-right: 0.3rem;
+        }
+
+        /* CTA Button */
+        .burkani-cta {
+            background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+            display: inline-block;
+            position: absolute;
+            left: 2rem;
+        }
+
+        .burkani-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(249, 115, 22, 0.4);
+        }
+
+        /* Demo Content */
+        .demo-content {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .demo-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .demo-card h2 {
+            color: #1e293b;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            border-right: 4px solid #f97316;
+            padding-right: 1rem;
+        }
+
+        .demo-card h3 {
+            color: #f97316;
+            font-size: 1.3rem;
+            margin: 1.5rem 0 0.75rem 0;
+        }
+
+        .demo-card p {
+            color: #475569;
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo-card ul {
+            color: #475569;
+            padding-right: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo-card li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .demo-card code {
+            background: rgba(249, 115, 22, 0.1);
+            color: #f97316;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        
+        /* Large Tablets & Small Laptops (1280px - 1440px) */
+        @media (max-width: 1440px) {
+            .burkani-header-container {
+                max-width: 100%;
+                padding: 0 1.5rem;
+            }
+            
+            .burkani-logo {
+                right: 1.5rem;
+                font-size: 1.5rem;
+            }
+            
+            .burkani-logo-icon {
+                width: 42px;
+                height: 42px;
+            }
+            
+            .burkani-nav-link {
+                padding: 0.65rem 1rem;
+                font-size: 0.95rem;
+            }
+            
+            .burkani-mega {
+                min-width: 700px;
+                max-width: 900px;
+            }
+            
+            .burkani-mega-cols-4 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Tablets & Medium Screens (1024px - 1279px) */
+        @media (max-width: 1279px) {
+            .burkani-header-container {
+                padding: 0 1rem;
+            }
+            
+            .burkani-logo {
+                right: 1rem;
+                font-size: 1.4rem;
+                gap: 0.5rem;
+            }
+            
+            .burkani-logo-icon {
+                width: 38px;
+                height: 38px;
+            }
+            
+            .burkani-nav {
+                gap: 0.25rem;
+            }
+            
+            .burkani-nav-link {
+                padding: 0.6rem 0.85rem;
+                font-size: 0.9rem;
+            }
+            
+            .burkani-mega {
+                min-width: 650px;
+                max-width: 800px;
+            }
+            
+            .burkani-mega-cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .burkani-mega-cols-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Small Tablets (824px - 1023px) - حل مشكلة التداخل */
+        @media (max-width: 1092px) {
+            .burkani-header-container {
+                padding: 0 0.75rem;
+                gap: 0.5rem;
+            }
+            
+            .burkani-logo {
+                position: relative;
+                right: auto;
+                font-size: 1.3rem;
+                gap: 0.4rem;
+            }
+            
+            .burkani-logo-icon {
+                width: 36px;
+                height: 36px;
+            }
+            
+            .burkani-logo span {
+                display: none; /* إخفاء النص على الشاشات الصغيرة */
+            }
+            
+            .burkani-nav {
+                gap: 0.2rem;
+                flex: 1;
+                justify-content: center;
+            }
+            
+            .burkani-nav-link {
+                padding: 0.5rem 0.7rem;
+                font-size: 0.85rem;
+            }
+            
+            .burkani-mega {
+                min-width: 600px;
+                max-width: 95vw;
+                right: 50%;
+                transform: translateX(50%);
+            }
+            
+            .burkani-nav-item:nth-last-child(2) .burkani-mega,
+            .burkani-nav-item:nth-last-child(3) .burkani-mega {
+                right: 50%;
+                left: auto;
+                transform: translateX(50%);
+            }
+            
+            .burkani-mega-cols-2,
+            .burkani-mega-cols-3,
+            .burkani-mega-cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Mobile & Small Tablets (768px and below) */
+        @media (max-width: 768px) {
+            .burkani-header {
+                height: 70px;
+            }
+            
+            .burkani-header-container {
+                height: 70px;
+                padding: 0 1rem;
+                justify-content: space-between;
+            }
+            
+            .burkani-logo {
+                position: relative;
+                right: auto;
+                font-size: 1.25rem;
+            }
+            
+            .burkani-logo-icon {
+                width: 36px;
+                height: 36px;
+            }
+            
+            .burkani-logo span {
+                display: inline; /* إظهار النص مرة أخرى */
+                font-size: 1.1rem;
+            }
+            
+            /* إخفاء المنيو الكامل وإظهار زر همبرجر */
+            .burkani-nav {
+                display: none;
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                overflow-y: scroll; /* دايماً scrollable */
+                overflow-x: hidden;
+                z-index: 999;
+                padding: 1.5rem;
+                padding-bottom: 100px; /* مساحة أكبر في الأسفل */
+                flex-direction: column;
+                scroll-behavior: smooth;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .burkani-nav.burkani-mobile-nav {
+                display: flex;
+            }
+            
+            .burkani-nav.burkani-mobile-nav.active {
+                right: 0;
+            }
+            
+            /* زر الهامبرجر */
+            .burkani-mobile-menu-btn {
+                display: flex !important;
+                flex-direction: column;
+                gap: 5px;
+                background: none;
+                border: none;
+                cursor: pointer;
+                padding: 0.5rem;
+                z-index: 1001;
+            }
+            
+            .burkani-mobile-menu-btn span {
+                width: 28px;
+                height: 3px;
+                background: #1e293b;
+                border-radius: 2px;
+                transition: all 0.3s ease;
+            }
+            
+            .burkani-mobile-menu-btn.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+            
+            .burkani-mobile-menu-btn.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .burkani-mobile-menu-btn.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+            
+            /* Mobile Menu Styles */
+            .burkani-nav.burkani-mobile-nav .burkani-nav-item {
+                margin-bottom: 0.75rem;
+                width: 100%;
+                position: relative;
+            }
+            
+            .burkani-nav.burkani-mobile-nav .burkani-nav-link {
+                width: 100%;
+                justify-content: space-between;
+                padding: 1rem 1.25rem;
+                background: white;
+                border: 2px solid rgba(249, 115, 22, 0.15);
+                border-radius: 10px;
+                font-size: 1.05rem;
+                font-weight: 700;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                transition: all 0.3s ease;
+            }
+            
+            .burkani-nav.burkani-mobile-nav .burkani-nav-item.active .burkani-nav-link {
+                background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(220, 38, 38, 0.05) 100%);
+                border-color: #f97316;
+                color: #f97316;
+                box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
+            }
+            
+            .burkani-nav.burkani-mobile-nav .burkani-chevron {
+                transform: rotate(-90deg);
+            }
+            
+            .burkani-nav.burkani-mobile-nav .burkani-nav-item.active .burkani-chevron {
+                transform: rotate(0deg);
+            }
+            
+            .burkani-nav.burkani-mobile-nav .burkani-mega {
+                position: absolute; /* تغيير من static إلى absolute */
+                top: 100%; /* يبدأ تحت الـ nav-link مباشرة */
+                right: 0;
+                left: 0;
+                min-width: 100%;
+                max-width: 100%;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+                border: 2px solid rgba(249, 115, 22, 0.2);
+                background: rgba(255, 255, 255, 0.98); /* خلفية بيضاء */
+                backdrop-filter: blur(10px);
+                margin-top: 0.5rem;
+                padding: 0;
+                transform: translateY(-10px);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, transform 0.3s ease;
+                opacity: 0;
+                z-index: 100;
+                border-radius: 12px;
+            }
+            
+            .burkani-nav.burkani-mobile-nav .burkani-nav-item.active .burkani-mega {
+                max-height: 80vh; /* ارتفاع محدود */
+                opacity: 1;
+                transform: translateY(0);
+                overflow-y: auto; /* سماح بالتمرير داخل الـ mega menu */
+            }
+            
+            .burkani-nav.burkani-mobile-nav .burkani-mega-inner {
+                padding: 1rem;
+            }
+            
+            .burkani-nav.burkani-mobile-nav .burkani-mega-cols-2,
+            .burkani-nav.burkani-mobile-nav .burkani-mega-cols-3,
+            .burkani-nav.burkani-mobile-nav .burkani-mega-cols-4 {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+            
+            .burkani-nav.burkani-mobile-nav .burkani-mega-col {
+                background: white;
+                border: 2px solid rgba(249, 115, 22, 0.1);
+                padding: 1rem;
+                border-radius: 10px;
+                animation: slideInFromTop 0.4s ease;
+            }
+            
+            @keyframes slideInFromTop {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .burkani-nav.burkani-mobile-nav .burkani-mega-col h3 {
+                font-size: 1.1rem;
+                margin-bottom: 0.75rem;
+                color: #f97316;
+            }
+            
+            .burkani-nav.burkani-mobile-nav .burkani-mega-item a {
+                padding: 0.75rem 1rem;
+                font-size: 0.95rem;
+                border-radius: 6px;
+            }
+            
+            /* Mobile scrollbar styling */
+            .burkani-nav.burkani-mobile-nav::-webkit-scrollbar,
+            .burkani-nav.burkani-mobile-nav .burkani-mega::-webkit-scrollbar {
+                width: 6px;
+            }
+            
+            .burkani-nav.burkani-mobile-nav::-webkit-scrollbar-track,
+            .burkani-nav.burkani-mobile-nav .burkani-mega::-webkit-scrollbar-track {
+                background: rgba(0, 0, 0, 0.05);
+            }
+            
+            .burkani-nav.burkani-mobile-nav::-webkit-scrollbar-thumb,
+            .burkani-nav.burkani-mobile-nav .burkani-mega::-webkit-scrollbar-thumb {
+                background: rgba(249, 115, 22, 0.5);
+                border-radius: 3px;
+            }
+            
+            .burkani-nav.burkani-mobile-nav .has-submenu > a::before,
+            .burkani-nav.burkani-mobile-nav .has-subsubmenu > a::before {
+                font-size: 0.9rem;
+            }
+            
+            .burkani-nav.burkani-mobile-nav .burkani-cta {
+                position: relative;
+                left: 0;
+                margin-top: 1rem;
+                width: 100%;
+                text-align: center;
+            }
+            
+            body {
+                padding-top: 70px;
+            }
+        }
+        
+        /* Small Mobile (639px and below) */
+        @media (max-width: 639px) {
+            .burkani-header-container {
+                padding: 0 0.75rem;
+            }
+            
+            .burkani-logo {
+                font-size: 1.1rem;
+            }
+            
+            .burkani-logo-icon {
+                width: 32px;
+                height: 32px;
+            }
+            
+            .burkani-logo span {
+                font-size: 1rem;
+            }
+            
+            .burkani-mobile-nav {
+                padding: 1rem;
+            }
+            
+            .burkani-mega-col h3 {
+                font-size: 1rem;
+            }
+            
+            .burkani-mega-item a {
+                font-size: 0.9rem;
+                padding: 0.6rem 0.8rem;
+            }
+        }
+        
+        /* Hide mobile menu button by default */
+        .burkani-mobile-menu-btn {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="burkani-header">
+        <div class="burkani-header-container">
+            <!-- Logo -->
+            <a href="https://fazvol.com" class="burkani-logo">
+                <div class="burkani-logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- F letter with modern design -->
+                        <path d="M8 6 H20 V10 H12 V14 H18 V18 H12 V26 H8 Z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
+                        <!-- V letter integrated -->
+                        <path d="M18 10 L22 20 L26 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    </svg>
+                </div>
+                <span>مصنع فيصل الرازحي</span>
+            </a>
+            
+            <!-- Mobile Menu Button -->
+            <button class="burkani-mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Navigation -->
+            <nav class="burkani-nav">
+                <!-- المنتجات -->
+                <div class="burkani-nav-item">
+                    <a class="burkani-nav-link">
+                        <span>المنتجات</span>
+                        <svg class="burkani-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <div class="burkani-mega">
+                        <div class="burkani-mega-inner">
+                            <div class="burkani-mega-cols-4">
+                                <!-- بلوك بركاني -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">بلوك بركاني</h3>
+                                    
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">بلوك بركاني عادي (غير معزول)</a>
+                                        <div class="burkani-sub-links">
+                                            <div class="has-subsubmenu">
+                                                <a class="burkani-mega-link">بلوك مفرغ (3 فتحات أو أكثر)</a>
+                                                <div class="burkani-subsub-links">
+                                                    <a href="#" class="burkani-mega-link">مقاس 15×20×40</a>
+                                                    <a href="#" class="burkani-mega-link">مقاس 20×20×40</a>
+                                                    <a href="#" class="burkani-mega-link">مقاس 25×20×40</a>
+                                                    <a href="#" class="burkani-mega-link">مقاس 30×20×40</a>
+                                                </div>
+                                            </div>
+                                            <div class="has-subsubmenu">
+                                                <a class="burkani-mega-link">بلوك مصمت</a>
+                                                <div class="burkani-subsub-links">
+                                                    <a href="#" class="burkani-mega-link">مقاس 10×20×40</a>
+                                                    <a href="#" class="burkani-mega-link">مقاس 15×20×40</a>
+                                                    <a href="#" class="burkani-mega-link">مقاس 20×20×40</a>
+                                                </div>
+                                            </div>
+                                            <div class="has-subsubmenu">
+                                                <a class="burkani-mega-link">بلوك هوردي</a>
+                                                <div class="burkani-subsub-links">
+                                                    <a href="#" class="burkani-mega-link">هوردي مقاس 20 سم</a>
+                                                    <a href="#" class="burkani-mega-link">هوردي مقاس 25 سم</a>
+                                                    <a href="#" class="burkani-mega-link">هوردي مقاس 30 سم</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">بلوك بركاني معزول</a>
+                                        <div class="burkani-sub-links">
+                                            <div class="has-subsubmenu">
+                                                <a class="burkani-mega-link">بلوك معزول بشريحة بولسترين (أزرق/أبيض)</a>
+                                                <div class="burkani-subsub-links">
+                                                    <a href="#" class="burkani-mega-link">مقاس 20×20×40</a>
+                                                    <a href="#" class="burkani-mega-link">مقاس 25×20×40</a>
+                                                    <a href="#" class="burkani-mega-link">مقاس 30×20×40</a>
+                                                </div>
+                                            </div>
+                                            <div class="has-subsubmenu">
+                                                <a class="burkani-mega-link">بلوك معزول مضلع</a>
+                                                <div class="burkani-subsub-links">
+                                                    <a href="#" class="burkani-mega-link">مقاس 20×20×40</a>
+                                                    <a href="#" class="burkani-mega-link">مقاس 25×20×40</a>
+                                                    <a href="#" class="burkani-mega-link">مقاس 30×20×40</a>
+                                                </div>
+                                            </div>
+                                            <div class="has-subsubmenu">
+                                                <a class="burkani-mega-link">بلوك معزول جفالي (F-Shape)</a>
+                                                <div class="burkani-subsub-links">
+                                                    <a href="#" class="burkani-mega-link">مقاس 20×20×40</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">بلوك بركاني متخصص</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">بلوك السباكة مقاس 20×20×20</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- بلوك أسمنتي -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">بلوك أسمنتي</h3>
+                                    
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">بلوك أسمنتي عادي (غير معزول)</a>
+                                        <div class="burkani-sub-links">
+                                            <div class="has-subsubmenu">
+                                                <a class="burkani-mega-link">بلوك مفرغ (8 فتحات)</a>
+                                                <div class="burkani-subsub-links">
+                                                    <a href="#" class="burkani-mega-link">مقاس 15×20×40</a>
+                                                    <a href="#" class="burkani-mega-link">مقاس 20×20×40</a>
+                                                </div>
+                                            </div>
+                                            <div class="has-subsubmenu">
+                                                <a class="burkani-mega-link">بلوك مصمت</a>
+                                                <div class="burkani-subsub-links">
+                                                    <a href="#" class="burkani-mega-link">مقاس 10×20×40</a>
+                                                    <a href="#" class="burkani-mega-link">مقاس 15×20×40</a>
+                                                    <a href="#" class="burkani-mega-link">مقاس 20×20×40</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">بلوك أسمنتي معزول</a>
+                                        <div class="burkani-sub-links">
+                                            <div class="has-subsubmenu">
+                                                <a class="burkani-mega-link">بلوك معزول بشريحة بولسترين</a>
+                                                <div class="burkani-subsub-links">
+                                                    <a href="#" class="burkani-mega-link">مقاس 20×20×40</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">بلوك متداخل (انترلوك)</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">انترلوك عادي</a>
+                                            <a href="#" class="burkani-mega-link">انترلوك ملون</a>
+                                            <a href="#" class="burkani-mega-link">انترلوك مزخرف</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- بلوك أبيض خلوي (AAC) -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">بلوك أبيض خلوي (AAC)</h3>
+                                    <a href="#" class="burkani-mega-link">بلوك AAC مصمت</a>
+                                    <a href="#" class="burkani-mega-link">بلوك AAC شكل U</a>
+                                    <a href="#" class="burkani-mega-link">عتب وجلسات AAC</a>
+                                </div>
+
+                                <!-- طوب أحمر -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">طوب أحمر</h3>
+                                    <a href="#" class="burkani-mega-link">طوب مفرغ</a>
+                                    <a href="#" class="burkani-mega-link">طوب مصمت</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- حلولنا -->
+                <div class="burkani-nav-item">
+                    <a class="burkani-nav-link">
+                        <span>حلولنا</span>
+                        <svg class="burkani-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <div class="burkani-mega">
+                        <div class="burkani-mega-inner">
+                            <div class="burkani-mega-cols-2">
+                                <!-- حلول B2B -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">حلول المهندسين والمقاولين (B2B)</h3>
+                                    
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">البناء الموفر للطاقة</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">حلول العزل الحراري</a>
+                                            <a href="#" class="burkani-mega-link">تقنيات التبريد الطبيعي</a>
+                                            <a href="#" class="burkani-mega-link">معايير كفاءة الطاقة</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">العزل الصوتي</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">حلول المباني السكنية</a>
+                                            <a href="#" class="burkani-mega-link">حلول المباني التجارية</a>
+                                            <a href="#" class="burkani-mega-link">المعايير الصوتية</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">الهياكل الحاملة</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">تصميم الجدران الحاملة</a>
+                                            <a href="#" class="burkani-mega-link">حسابات الأحمال</a>
+                                            <a href="#" class="burkani-mega-link">معايير السلامة الهيكلية</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">الجدران المقاومة للحريق</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">تصنيفات مقاومة الحريق</a>
+                                            <a href="#" class="burkani-mega-link">تفاصيل التركيب</a>
+                                            <a href="#" class="burkani-mega-link">شهادات الاختبار</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">البيئات الساحلية والرطبة</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">مقاومة الملوحة</a>
+                                            <a href="#" class="burkani-mega-link">معالجة الرطوبة</a>
+                                            <a href="#" class="burkani-mega-link">حلول الحماية طويلة المدى</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- حلول B2C -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">حلول لأصحاب المنازل (B2C)</h3>
+                                    
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">تخطيط وبناء فيلتك</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">اختيار نوع البلوك المناسب</a>
+                                            <a href="#" class="burkani-mega-link">تخطيط المراحل</a>
+                                            <a href="#" class="burkani-mega-link">نصائح توفير التكلفة</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">تبريد المنزل وتوفير الطاقة</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">اختيار البلوك العازل</a>
+                                            <a href="#" class="burkani-mega-link">تقنيات التهوية الطبيعية</a>
+                                            <a href="#" class="burkani-mega-link">حلول توفير الكهرباء</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">عزل الصوت في المنزل</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">حلول الجدران الداخلية</a>
+                                            <a href="#" class="burkani-mega-link">عزل الغرف من الضوضاء الخارجية</a>
+                                            <a href="#" class="burkani-mega-link">مشاريع التجديد</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">أسوار الحدائق</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">تصميمات أسوار البلوك</a>
+                                            <a href="#" class="burkani-mega-link">البلوك الزخرفي</a>
+                                            <a href="#" class="burkani-mega-link">نصائح التركيب والصيانة</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المركز المعرفي -->
+                <div class="burkani-nav-item">
+                    <a class="burkani-nav-link">
+                        <span>المركز المعرفي</span>
+                        <svg class="burkani-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <div class="burkani-mega">
+                        <div class="burkani-mega-inner">
+                            <div class="burkani-mega-cols-2">
+                                <!-- المكتبة الفنية -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">المكتبة الفنية (للمهنيين)</h3>
+                                    
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">أوراق البيانات الفنية</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">بيانات بلوك بركاني</a>
+                                            <a href="#" class="burkani-mega-link">بيانات بلوك أسمنتي</a>
+                                            <a href="#" class="burkani-mega-link">بيانات AAC</a>
+                                            <a href="#" class="burkani-mega-link">بيانات طوب أحمر</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">دراسات الحالة</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">مشروع فيلا الرياض</a>
+                                            <a href="#" class="burkani-mega-link">مجمع تجاري جدة</a>
+                                            <a href="#" class="burkani-mega-link">مشروع الإسكان التنموي</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">الأدلة الفنية</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">دليل الكود السعودي للعزل</a>
+                                            <a href="#" class="burkani-mega-link">معايير SASO</a>
+                                            <a href="#" class="burkani-mega-link">إرشادات التركيب</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">أدوات المقارنة</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">مقارنة أنواع البلوك</a>
+                                            <a href="#" class="burkani-mega-link">حاسبة التكلفة</a>
+                                            <a href="#" class="burkani-mega-link">جداول المواصفات</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">الشهادات والامتثال</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">شهادات SASO</a>
+                                            <a href="#" class="burkani-mega-link">شهادات الجودة ISO</a>
+                                            <a href="#" class="burkani-mega-link">تقارير الاختبارات المعتمدة</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- الإلهام والأدلة -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">الإلهام والأدلة (لأصحاب المنازل)</h3>
+                                    
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">معرض المشاريع</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">فلل سكنية</a>
+                                            <a href="#" class="burkani-mega-link">منازل عصرية</a>
+                                            <a href="#" class="burkani-mega-link">مشاريع تجديد</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">أدلة البدء</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">شرح أنواع البلوك</a>
+                                            <a href="#" class="burkani-mega-link">كيفية اختيار البلوك المناسب</a>
+                                            <a href="#" class="burkani-mega-link">مراحل البناء</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">أدوات التكلفة</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">حاسبة البلوك</a>
+                                            <a href="#" class="burkani-mega-link">نصائح توفير التكاليف</a>
+                                            <a href="#" class="burkani-mega-link">مقارنة الأسعار</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">الأسئلة الشائعة</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">أسئلة حول أنواع البلوك</a>
+                                            <a href="#" class="burkani-mega-link">أسئلة حول التركيب</a>
+                                            <a href="#" class="burkani-mega-link">أسئلة حول الصيانة</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مشاريعنا -->
+                <div class="burkani-nav-item">
+                    <a class="burkani-nav-link">
+                        <span>مشاريعنا</span>
+                        <svg class="burkani-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <div class="burkani-mega">
+                        <div class="burkani-mega-inner">
+                            <div class="burkani-mega-cols-3">
+                                <!-- مشاريع تجارية -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">مشاريع تجارية</h3>
+                                    <a href="#" class="burkani-mega-link">مجمع تجاري جدة</a>
+                                    <a href="#" class="burkani-mega-link">مكاتب إدارية الرياض</a>
+                                    <a href="#" class="burkani-mega-link">مراكز تسوق</a>
+                                </div>
+
+                                <!-- مشاريع سكنية -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">مشاريع سكنية</h3>
+                                    <a href="#" class="burkani-mega-link">فيلا سكنية الرياض</a>
+                                    <a href="#" class="burkani-mega-link">مجمع فلل الدمام</a>
+                                    <a href="#" class="burkani-mega-link">مشاريع الإسكان التنموي</a>
+                                </div>
+
+                                <!-- مشاريع حكومية -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">مشاريع حكومية</h3>
+                                    <a href="#" class="burkani-mega-link">المدارس الحكومية</a>
+                                    <a href="#" class="burkani-mega-link">المستشفيات</a>
+                                    <a href="#" class="burkani-mega-link">المرافق العامة</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- عن الشركة -->
+                <div class="burkani-nav-item">
+                    <a class="burkani-nav-link">
+                        <span>عن الشركة</span>
+                        <svg class="burkani-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <div class="burkani-mega">
+                        <div class="burkani-mega-inner">
+                            <div class="burkani-mega-cols-3">
+                                <!-- معلومات الشركة -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">معلومات الشركة</h3>
+                                    <a href="#" class="burkani-mega-link">قصتنا</a>
+                                    
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">مصانعنا</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">مصنع الرياض</a>
+                                            <a href="#" class="burkani-mega-link">مصنع جدة</a>
+                                            <a href="#" class="burkani-mega-link">مصنع الدمام</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- الشهادات والاعتمادات -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">الشهادات والاعتمادات</h3>
+                                    <a href="#" class="burkani-mega-link">شهادات الجودة</a>
+                                    <a href="#" class="burkani-mega-link">شهادات البيئة</a>
+                                    <a href="#" class="burkani-mega-link">اعتمادات السلامة</a>
+                                </div>
+
+                                <!-- الوظائف والإعلام -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">الوظائف</h3>
+                                    <a href="#" class="burkani-mega-link">الوظائف المتاحة</a>
+                                    <a href="#" class="burkani-mega-link">برامج التدريب</a>
+                                    <a href="#" class="burkani-mega-link">طلب التوظيف</a>
+                                    
+                                    <h3 class="burkani-mega-title" style="margin-top: 1.5rem;">المركز الإعلامي</h3>
+                                    <a href="#" class="burkani-mega-link">الأخبار والمقالات</a>
+                                    <a href="#" class="burkani-mega-link">البيانات الصحفية</a>
+                                    <a href="#" class="burkani-mega-link">فعاليات الشركة</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تواصل معنا -->
+                <div class="burkani-nav-item">
+                    <a class="burkani-nav-link">
+                        <span>تواصل معنا</span>
+                        <svg class="burkani-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <div class="burkani-mega">
+                        <div class="burkani-mega-inner">
+                            <div class="burkani-mega-cols-2">
+                                <!-- معلومات التواصل -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">معلومات التواصل</h3>
+                                    <a href="#" class="burkani-mega-link">نموذج التواصل</a>
+                                    
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">فروعنا</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">فرع الرياض</a>
+                                            <a href="#" class="burkani-mega-link">فرع جدة</a>
+                                            <a href="#" class="burkani-mega-link">فرع الدمام</a>
+                                            <a href="#" class="burkani-mega-link">فرع أبها</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- مناطق الخدمة -->
+                                <div class="burkani-mega-section">
+                                    <h3 class="burkani-mega-title">مناطق الخدمة</h3>
+                                    
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">المنطقة الوسطى</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">الرياض وضواحيها</a>
+                                            <a href="#" class="burkani-mega-link">القصيم</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">المنطقة الغربية</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">جدة ومكة</a>
+                                            <a href="#" class="burkani-mega-link">المدينة المنورة</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">المنطقة الشرقية</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">الدمام والخبر</a>
+                                            <a href="#" class="burkani-mega-link">الأحساء</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="has-submenu">
+                                        <a class="burkani-mega-link">المنطقة الجنوبية</a>
+                                        <div class="burkani-sub-links">
+                                            <a href="#" class="burkani-mega-link">أبها وخميس مشيط</a>
+                                            <a href="#" class="burkani-mega-link">جازان</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- طلب عرض سعر (CTA) -->
+                <a href="#quote" class="burkani-cta">طلب عرض سعر</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Demo Content -->
+    <div class="demo-content">
+        <div class="demo-card">
+            <h2>✅ المنيو الكامل جاهز!</h2>
+            <p>تم تضمين <strong>كامل الهيكل التنظيمي للموقع</strong> في المنيو بنجاح! 🎉</p>
+            
+            <h3>📋 الأقسام الرئيسية المضمنة:</h3>
+            <ul>
+                <li><strong>المنتجات (4 أعمدة):</strong>
+                    <ul>
+                        <li>بلوك بركاني (عادي، معزول، متخصص) - مع جميع المقاسات والأنواع الفرعية</li>
+                        <li>بلوك أسمنتي (عادي، معزول، انترلوك) - مع كافة التصنيفات</li>
+                        <li>بلوك أبيض خلوي AAC - جميع الأشكال</li>
+                        <li>طوب أحمر - مفرغ ومصمت</li>
+                    </ul>
+                </li>
+                <li><strong>حلولنا (عمودين):</strong>
+                    <ul>
+                        <li>حلول B2B: البناء الموفر للطاقة، العزل الصوتي، الهياكل الحاملة، مقاومة الحريق، البيئات الساحلية</li>
+                        <li>حلول B2C: تخطيط الفيلا، تبريد المنزل، عزل الصوت، أسوار الحدائق</li>
+                    </ul>
+                </li>
+                <li><strong>المركز المعرفي (عمودين):</strong>
+                    <ul>
+                        <li>المكتبة الفنية: أوراق البيانات، دراسات الحالة، الأدلة الفنية، أدوات المقارنة، الشهادات</li>
+                        <li>الإلهام والأدلة: معرض المشاريع، أدلة البدء، أدوات التكلفة، الأسئلة الشائعة</li>
+                    </ul>
+                </li>
+                <li><strong>مشاريعنا (3 أعمدة):</strong> تجارية، سكنية، حكومية</li>
+                <li><strong>عن الشركة (3 أعمدة):</strong> قصتنا، المصانع، الشهادات، الوظائف، المركز الإعلامي</li>
+                <li><strong>تواصل معنا (عمودين):</strong> معلومات التواصل، الفروع، مناطق الخدمة (الوسطى، الغربية، الشرقية، الجنوبية)</li>
+                <li><strong>طلب عرض سعر:</strong> زر CTA مميز</li>
+            </ul>
+
+            <h3>🎯 المميزات التقنية:</h3>
+            <ul>
+                <li>✅ <strong>3 مستويات من القوائم:</strong> Menu → SubMenu → SubSubMenu</li>
+                <li>✅ <strong>أسهم تفاعلية:</strong> تدور عند الفتح/الإغلاق</li>
+                <li>✅ <strong>انيميشن سلس:</strong> slideDown مع max-height transitions</li>
+                <li>✅ <strong>قابل للتمرير:</strong> max-height: 80vh مع scrollbar مخصص</li>
+                <li>✅ <strong>لا توجد مشاكل في التداخل:</strong> كل قائمة تغلق الأخرى تلقائياً</li>
+                <li>✅ <strong>تصميم احترافي:</strong> Glassmorphism + Gradients</li>
+            </ul>
+
+            <h3>🚀 كيفية الاستخدام:</h3>
+            <ul>
+                <li>مرر الماوس على أي قسم رئيسي لفتح المنيو الكبير</li>
+                <li>اضغط على العناصر التي تحتوي على سهم ◂ لفتح القوائم الفرعية</li>
+                <li>جرب: <code>المنتجات → بلوك بركاني عادي → بلوك مفرغ → المقاسات</code></li>
+                <li>جرب: <code>المركز المعرفي → المكتبة الفنية → أوراق البيانات الفنية</code></li>
+            </ul>
+
+            <h3>📦 ملفات المشروع:</h3>
+            <ul>
+                <li><code>burkani-mega-menu-complete.html</code> - الملف الكامل (هذا الملف)</li>
+                <li><code>burkani-mega-menu-full.html</code> - النسخة السابقة</li>
+                <li><code>burkani-mega-menu-BACKUP.html</code> - نسخة احتياطية</li>
+            </ul>
+
+            <h3>🎨 التخصيص:</h3>
+            <p>يمكنك تعديل الألوان بسهولة عن طريق تغيير:</p>
+            <ul>
+                <li><code>#f97316</code> - اللون البرتقالي الأساسي</li>
+                <li><code>#1e293b</code> - لون النص الداكن</li>
+                <li><code>backdrop-filter: blur(12px)</code> - درجة الضبابية</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Mega Menu Control
+        const navItems = document.querySelectorAll('.burkani-nav-item');
+        
+        navItems.forEach(navItem => {
+            // Open mega menu on hover
+            navItem.addEventListener('mouseenter', function() {
+                // Close all other mega menus
+                navItems.forEach(item => {
+                    if (item !== navItem) {
+                        item.classList.remove('active');
+                    }
+                });
+                // Open this mega menu
+                navItem.classList.add('active');
+            });
+            
+            // Close mega menu when mouse leaves the entire nav-item (button + menu)
+            navItem.addEventListener('mouseleave', function() {
+                navItem.classList.remove('active');
+            });
+        });
+
+        // Sub-menu and Sub-sub-menu Click to Expand
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle submenu clicks
+            document.querySelectorAll('.has-submenu > a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const parent = this.parentElement;
+                    const isOpen = parent.classList.contains('open');
+                    
+                    // Close all siblings at the same level
+                    const siblings = Array.from(parent.parentElement.children).filter(child => 
+                        child !== parent && child.classList.contains('has-submenu')
+                    );
+                    siblings.forEach(sibling => {
+                        sibling.classList.remove('open');
+                    });
+                    
+                    // Toggle current submenu
+                    parent.classList.toggle('open', !isOpen);
+                });
+            });
+
+            // Handle sub-submenu clicks
+            document.querySelectorAll('.has-subsubmenu > a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const parent = this.parentElement;
+                    const isOpen = parent.classList.contains('open');
+                    
+                    // Close all siblings at the same level
+                    const siblings = Array.from(parent.parentElement.children).filter(child => 
+                        child !== parent && child.classList.contains('has-subsubmenu')
+                    );
+                    siblings.forEach(sibling => {
+                        sibling.classList.remove('open');
+                    });
+                    
+                    // Toggle current sub-submenu
+                    parent.classList.toggle('open', !isOpen);
+                });
+            });
+        });
+
+        // Close mega menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.burkani-nav-item')) {
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                });
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.querySelector('.burkani-nav');
+        let isMobileMenuOpen = false;
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                isMobileMenuOpen = !isMobileMenuOpen;
+                
+                this.classList.toggle('active');
+                
+                if (isMobileMenuOpen) {
+                    mobileNav.classList.add('burkani-mobile-nav', 'active');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileNav.classList.remove('burkani-mobile-nav', 'active');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            // Close mobile menu when clicking on a menu item
+            document.querySelectorAll('.burkani-nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // On mobile, toggle mega menu instead of hover
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        const navItem = this.closest('.burkani-nav-item');
+                        const wasActive = navItem.classList.contains('active');
+                        
+                        // Close all other mega menus
+                        navItems.forEach(item => {
+                            if (item !== navItem) {
+                                item.classList.remove('active');
+                            }
+                        });
+                        
+                        // Toggle current mega menu
+                        navItem.classList.toggle('active', !wasActive);
+                    }
+                });
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (isMobileMenuOpen && !e.target.closest('.burkani-nav') && !e.target.closest('.burkani-mobile-menu-btn')) {
+                    isMobileMenuOpen = false;
+                    mobileMenuBtn.classList.remove('active');
+                    mobileNav.classList.remove('burkani-mobile-nav', 'active');
+                    document.body.style.overflow = '';
+                }
+            });
+        }
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                mobileNav.classList.remove('active', 'burkani-mobile-nav');
+                document.body.style.overflow = '';
+                if (mobileMenuBtn) {
+                    mobileMenuBtn.classList.remove('active');
+                    isMobileMenuOpen = false;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
